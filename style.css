@@ -100,3 +100,8 @@ footer div{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-betwee
 .tip{margin-top:36px;padding:20px 24px;background:#ffe3db}
 .app .back{margin-bottom:8px}
 @media(max-width:760px){.apps{grid-template-columns:minmax(0,1fr)}}
+
+.bar{background:var(--ink);color:var(--ivory);text-align:center;font-weight:600;padding:10px 16px}
+.art img{display:block;width:100%;aspect-ratio:45/26;object-fit:cover}.apps .cost{font-weight:800;font-size:20px;margin:0 0 16px}
+.app .solo{grid-template-columns:minmax(0,1fr)}.shot{display:block;width:100%;height:auto}.after{margin-top:36px}h2+.price{margin:18px 0 0}
+.soc{display:flex;gap:4px 18px;flex-wrap:wrap}.soc a{color:inherit;min-height:32px}.tip,.flow li,.facts dd,.apps p,details p{white-space:pre-line;overflow-wrap:anywhere}

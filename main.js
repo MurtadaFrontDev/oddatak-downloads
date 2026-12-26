@@ -1,30 +1,12 @@
 {
-// رقم الواتساب: بدون + وبدون صفر
-const WHATSAPP = '9647838448708';
-const REPO = 'MurtadaFrontDev/oddatak-downloads';
-const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const $ = s => [...document.querySelectorAll(s)];
-
-$('[data-msg]').forEach(a => { a.href = wa(a.dataset.msg); });
-const num = document.getElementById('num');
-if (num) { const s = document.createElement('bdi'); s.dir = 'ltr'; s.textContent = '+' + WHATSAPP; num.append('واتساب: ', s); }
-
-// أزرار التحميل: إذا الملف موجود بآخر إصدار على GitHub ينزل مباشرة، وإذا بعده ما مرفوع يصير الزر طلب واتساب
-const files = $('[data-file]');
-if (files.length) fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(async r => {
-  if (!r.ok && r.status !== 404) return;
-  const list = r.ok ? (await r.json()).assets : [];
-  files.forEach(a => {
-    const f = list.find(x => x.name === a.dataset.file);
-    if (f) a.href = f.browser_download_url;
-    else { a.href = wa(a.dataset.ask); a.textContent = 'اطلب نسختك واتساب'; }
-  });
-}).catch(() => {});
+// نحسب ضغطات الواتساب للداشبورد (عدد بس، بدون أي معلومات عن الزائر)
+$('[data-wa]').forEach(a => a.addEventListener('click', () => navigator.sendBeacon && navigator.sendBeacon('/t')));
 
 $('.list li').forEach(l => l.insertAdjacentHTML('afterbegin', '<svg viewBox="-44 -50 88 100" aria-hidden="true"><use href="#nut"/></svg>'));
-$('.steps li').forEach(l => l.insertAdjacentHTML('afterbegin', '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="22" fill="#1d35e0"/><use href="#nut" fill="#ff5c38"/></svg>'));
+$('.steps li').forEach(l => l.insertAdjacentHTML('afterbegin', '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="22" fill="var(--blue)"/><use href="#nut" fill="var(--orange)"/></svg>'));
 
-const card = (w, h) => { const k = Math.min(w * .5 / 434, h * .62 / 356); return `<rect width="${w}" height="${h}" fill="#1d35e0"/><g transform="translate(${w / 2 - 857 * k} ${h / 2 + 178 * k}) scale(${k})"><use href="#ain" fill="#f6f3ec"/></g>`; };
+const card = (w, h) => { const k = Math.min(w * .5 / 434, h * .62 / 356); return `<rect width="${w}" height="${h}" fill="var(--blue)"/><g transform="translate(${w / 2 - 857 * k} ${h / 2 + 178 * k}) scale(${k})"><use href="#ain" fill="var(--ivory)"/></g>`; };
 const face = (w, h, i) => { const k = Math.max(w / 35, h / 45); return `<svg width="${w}" height="${h}" viewBox="${(35 - w / k) / 2} ${45 - h / k} ${w / k} ${h / k}"><use href="#face${i ? 2 : ''}"/></svg>`; };
 function sheet(w, h, W, H, gap, edge, art, bleed) {
   const fit = (a, b) => [Math.floor((W - 2 * edge + gap) / (a + gap)), Math.floor((H - 2 * edge + gap) / (b + gap))];
@@ -40,9 +22,12 @@ function sheet(w, h, W, H, gap, edge, art, bleed) {
   }
   return [o, c * r];
 }
-const put = (id, W, H, o) => { const s = document.getElementById(id); if (s) s.innerHTML = `<svg width="450" height="260" viewBox="0 0 ${W} ${H}">${o}</svg>`; };
-put('art1', 420, 243, sheet(90, 50, 420, 243, 6, 8, card, 3)[0]);
-put('art2', 150, 100, sheet(35, 45, 150, 100, 1, 2, face)[0]);
+const ART = {
+  cards: [420, 243, () => sheet(90, 50, 420, 243, 6, 8, card, 3)[0]],
+  faces: [150, 100, () => sheet(35, 45, 150, 100, 1, 2, face)[0]],
+  logo: [450, 260, () => '<rect width="450" height="260" fill="var(--ink)"/>' + card(450, 260).replace(/<rect[^>]*>/, '')],
+};
+$('[data-art]').forEach(s => { const [W, H, f] = ART[s.dataset.art] || ART.logo; s.innerHTML = `<svg width="450" height="260" viewBox="0 0 ${W} ${H}">${f()}</svg>`; });
 
 const DEMO = {
   rasef: { items: [['كارت 9×5 سم', 90, 50, 'كارت'], ['ستيكر 5×5 سم', 50, 50, 'ستيكر'], ['فلاير A6', 148, 105, 'فلاير']], papers: [['A4', 297, 210], ['A3', 420, 297], ['SRA3', 450, 320]], start: [0, 2], set: [6, 8, card, 3] },
